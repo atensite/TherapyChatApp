@@ -29,16 +29,16 @@ const App: React.FC = () => {
             <div className="space-y-8">
                 {/* Welcome Banner */}
                 <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary-50 rounded-full -mr-16 -mt-16 opacity-50 blur-3xl pointer-events-none"></div>
+                    <div className="absolute top-0 right-0 rtl:left-0 rtl:right-auto w-64 h-64 bg-primary-50 rounded-full -mr-16 -mt-16 rtl:-ml-16 rtl:mr-auto opacity-50 blur-3xl pointer-events-none"></div>
                     
-                    <h1 className={`text-3xl font-bold text-slate-800 mb-2 ${isRTL ? 'font-persian text-right' : ''}`}>
+                    <h1 className="text-3xl font-bold text-slate-800 mb-2">
                         {t.welcome} <span className="text-primary-600">User</span>
                     </h1>
-                    <p className={`text-slate-500 text-lg ${isRTL ? 'font-persian text-right' : ''}`}>
+                    <p className="text-slate-500 text-lg">
                         {t.dailyQuote}
                     </p>
                     
-                    <div className={`mt-8 flex gap-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                    <div className="mt-8 flex gap-4">
                         <button 
                             onClick={() => setView('chat')}
                             className="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-medium shadow-lg shadow-primary-200 transition-all hover:-translate-y-0.5"
@@ -57,10 +57,10 @@ const App: React.FC = () => {
                 {/* Simple Dashboard Widgets */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm h-64 flex flex-col justify-center items-center text-slate-400">
-                        <span className="text-sm">Recent Activity Graph Placeholder</span>
+                        <span className="text-sm">{language === 'en' ? 'Activity Chart (Demo)' : 'نمودار فعالیت (دمو)'}</span>
                     </div>
                      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm h-64 flex flex-col justify-center items-center text-slate-400">
-                        <span className="text-sm">Wellness Score Widget Placeholder</span>
+                        <span className="text-sm">{language === 'en' ? 'Wellness Score (Demo)' : 'امتیاز سلامتی (دمو)'}</span>
                     </div>
                 </div>
             </div>
@@ -69,7 +69,10 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className={`flex h-screen bg-calm-50 overflow-hidden ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+    <div 
+      dir={isRTL ? 'rtl' : 'ltr'} 
+      className={`flex h-screen bg-calm-50 overflow-hidden transition-all duration-300 ${isRTL ? 'font-persian' : 'font-sans'}`}
+    >
       
       {/* Sidebar */}
       <Sidebar currentView={view} setView={setView} language={language} />
@@ -87,7 +90,7 @@ const App: React.FC = () => {
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors"
            >
              <Globe size={16} />
-             <span className="text-sm font-medium uppercase">{language}</span>
+             <span className="text-sm font-medium uppercase">{language === 'fa' ? 'فارسی' : 'English'}</span>
            </button>
         </div>
 

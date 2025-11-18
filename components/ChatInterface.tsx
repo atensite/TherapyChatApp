@@ -20,7 +20,6 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
   useEffect(() => {
     // Load initial greeting if empty
     if (messages.length === 0) {
-        // Optionally load from local storage here
         setMessages([{
             id: 'init',
             role: 'model',
@@ -54,8 +53,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
 
     // Crisis Check
     if (checkForCrisis(userText)) {
-      // We still allow the message to go through so the AI can respond safely, 
-      // but we show a UI warning.
+      // UI warning triggers, but message still sends to allow AI to handle it
     }
 
     const newMessage: Message = {
@@ -87,9 +85,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
         ));
       });
 
-      // Post-process sentiment (fire and forget)
+      // Post-process sentiment
       geminiService.analyzeSentiment(userText).then(sentiment => {
-         // Ideally update the message in state/db with sentiment
          console.log("Analyzed Sentiment:", sentiment);
       });
 
@@ -117,19 +114,19 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
     <div className="flex flex-col h-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-slate-100 bg-white flex justify-between items-center">
-        <h2 className={`text-lg font-semibold text-slate-700 ${isRTL ? 'font-persian' : ''}`}>
+        <h2 className="text-lg font-semibold text-slate-700">
           {t.chat}
         </h2>
         <span className="px-3 py-1 bg-emerald-50 text-emerald-600 text-xs rounded-full font-medium">
-          {isLoading ? 'Typing...' : 'Online'}
+          {isLoading ? (isRTL ? 'در حال نوشتن...' : 'Typing...') : (isRTL ? 'آنلاین' : 'Online')}
         </span>
       </div>
 
       {/* Crisis Warning */}
       {crisisDetected && (
-        <div className="bg-red-50 p-4 border-l-4 border-red-500 flex items-start gap-3 animate-pulse">
+        <div className="bg-red-50 p-4 border-s-4 border-red-500 flex items-start gap-3 animate-pulse">
             <AlertTriangle className="text-red-600 shrink-0" />
-            <div className={`text-sm text-red-800 ${isRTL ? 'text-right font-persian' : 'text-left'}`}>
+            <div className="text-sm text-red-800">
                 {t.crisisWarning}
             </div>
         </div>
@@ -140,17 +137,15 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex ${msg.role === 'user' 
-              ? (isRTL ? 'justify-start' : 'justify-end') 
-              : (isRTL ? 'justify-end' : 'justify-start')
-            }`}
+            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[80%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm ${
+              className={`max-w-[85%] md:max-w-[75%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm whitespace-pre-wrap
+              ${
                 msg.role === 'user'
-                  ? 'bg-primary-600 text-white rounded-tr-none'
-                  : 'bg-white text-slate-700 border border-slate-200 rounded-tl-none'
-              } ${isRTL ? 'font-persian text-right' : 'text-left'}`}
+                  ? 'bg-primary-600 text-white rounded-te-none' // rounded-tr-none in LTR, rounded-tl-none in RTL
+                  : 'bg-white text-slate-700 border border-slate-200 rounded-ts-none'
+              }`}
             >
               {msg.content}
             </div>
@@ -167,20 +162,18 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ language }) => {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyPress}
                 placeholder={t.placeholder}
-                className={`w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-400 resize-none h-14 scrollbar-hide
-                ${isRTL ? 'font-persian text-right' : 'text-left'}
-                `}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-400 resize-none h-14 scrollbar-hide"
             />
             <button
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
-                className={`h-12 w-12 flex items-center justify-center rounded-xl transition-all
+                className={`h-12 w-12 flex items-center justify-center rounded-xl transition-all shrink-0
                     ${input.trim() 
                         ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-lg shadow-primary-200' 
                         : 'bg-slate-100 text-slate-400 cursor-not-allowed'}
                 `}
             >
-                {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} className={isRTL ? 'rotate-180' : ''} />}
+                {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} className="rtl:rotate-180" />}
             </button>
         </div>
       </div>

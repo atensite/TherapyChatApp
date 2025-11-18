@@ -53,18 +53,18 @@ export const MoodTracker: React.FC<MoodTrackerProps> = ({ language }) => {
   }));
 
   return (
-    <div className="h-full overflow-y-auto pr-2">
-        <h2 className={`text-2xl font-bold text-slate-800 mb-6 ${isRTL ? 'font-persian text-right' : ''}`}>
+    <div className="h-full overflow-y-auto pr-2 ps-2">
+        <h2 className="text-2xl font-bold text-slate-800 mb-6">
             {t.moodOverview}
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Input Card */}
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <h3 className={`text-lg font-semibold mb-6 text-slate-700 ${isRTL ? 'text-right font-persian' : ''}`}>{t.saveMood}</h3>
+                <h3 className="text-lg font-semibold mb-6 text-slate-700 text-start">{t.saveMood}</h3>
                 
                 <div className="mb-8">
-                    <label className={`block text-sm font-medium text-slate-500 mb-2 ${isRTL ? 'text-right' : ''}`}>{t.moodScore}</label>
+                    <label className="block text-sm font-medium text-slate-500 mb-2 text-start">{t.moodScore}</label>
                     <input 
                         type="range" 
                         min="1" 
@@ -73,7 +73,7 @@ export const MoodTracker: React.FC<MoodTrackerProps> = ({ language }) => {
                         onChange={(e) => setScore(parseInt(e.target.value))}
                         className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
                     />
-                    <div className="flex justify-between mt-2 text-slate-400 text-xs">
+                    <div className="flex justify-between mt-2 text-slate-400 text-xs px-1">
                         <Frown size={20} className="text-red-400" />
                         <Meh size={20} className="text-yellow-400" />
                         <Smile size={20} className="text-emerald-400" />
@@ -82,11 +82,11 @@ export const MoodTracker: React.FC<MoodTrackerProps> = ({ language }) => {
                 </div>
 
                 <div className="mb-6">
-                     <label className={`block text-sm font-medium text-slate-500 mb-2 ${isRTL ? 'text-right' : ''}`}>{t.moodNotes}</label>
+                     <label className="block text-sm font-medium text-slate-500 mb-2 text-start">{t.moodNotes}</label>
                      <textarea 
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        className={`w-full p-3 bg-slate-50 border border-slate-200 rounded-xl h-24 focus:ring-2 focus:ring-primary-100 focus:outline-none ${isRTL ? 'text-right font-persian' : ''}`}
+                        className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl h-24 focus:ring-2 focus:ring-primary-100 focus:outline-none resize-none"
                      />
                 </div>
 
@@ -101,15 +101,15 @@ export const MoodTracker: React.FC<MoodTrackerProps> = ({ language }) => {
 
             {/* Chart Card */}
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
-                 <h3 className={`text-lg font-semibold mb-6 text-slate-700 ${isRTL ? 'text-right font-persian' : ''}`}>{t.history}</h3>
+                 <h3 className="text-lg font-semibold mb-6 text-slate-700 text-start">{t.history}</h3>
                  <div className="flex-1 w-full min-h-[250px]">
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartData}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                            <YAxis domain={[0, 10]} stroke="#64748b" fontSize={12} />
+                            <XAxis dataKey="name" stroke="#64748b" fontSize={12} reversed={isRTL} />
+                            <YAxis domain={[0, 10]} stroke="#64748b" fontSize={12} orientation={isRTL ? 'right' : 'left'} />
                             <Tooltip 
-                                contentStyle={{ backgroundColor: '#fff', borderRadius: '8px', border: '1px solid #e2e8f0' }}
+                                contentStyle={{ backgroundColor: '#fff', borderRadius: '8px', border: '1px solid #e2e8f0', textAlign: isRTL ? 'right' : 'left' }}
                             />
                             <Line 
                                 type="monotone" 
@@ -128,12 +128,12 @@ export const MoodTracker: React.FC<MoodTrackerProps> = ({ language }) => {
         {/* Stats Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200">
-                <div className="opacity-80 text-sm font-medium mb-1">{t.sessionsCount}</div>
-                <div className="text-4xl font-bold">{moods.length}</div>
+                <div className="opacity-80 text-sm font-medium mb-1 text-start">{t.sessionsCount}</div>
+                <div className="text-4xl font-bold text-start">{moods.length}</div>
             </div>
             <div className="bg-gradient-to-br from-emerald-400 to-teal-600 rounded-2xl p-6 text-white shadow-lg shadow-teal-200">
-                <div className="opacity-80 text-sm font-medium mb-1">{t.averageMood}</div>
-                <div className="text-4xl font-bold">
+                <div className="opacity-80 text-sm font-medium mb-1 text-start">{t.averageMood}</div>
+                <div className="text-4xl font-bold text-start">
                     {moods.length > 0 ? (moods.reduce((a, b) => a + b.score, 0) / moods.length).toFixed(1) : '-'}
                 </div>
             </div>
